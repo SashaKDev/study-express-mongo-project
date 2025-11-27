@@ -1,6 +1,4 @@
 import {Request, Response} from 'express';
-import {booksCollection} from "../../../db/mongoDb";
-import {ObjectId} from "mongodb";
 import {booksRepository} from "../../repositories/booksRepository";
 
 export const getBookHandler = async (req: Request, res: Response) => {
