@@ -1,6 +1,6 @@
 import {Request, Response} from 'express';
 import {Book} from "../../types/types";
-import {booksRepository} from "../../repositories/booksRepository";
+import {booksService} from "../../application/booksService";
 
 export const createBookHandler = async (req: Request, res: Response) => {
     const newBook: Book = {
@@ -9,7 +9,7 @@ export const createBookHandler = async (req: Request, res: Response) => {
         author: req.body.author,
         year: req.body.year
     }
-    const insertedBook = await booksRepository.create(newBook);
+    const insertedBook = await booksService.create(newBook);
     res
         .status(201)
         .json(insertedBook);
