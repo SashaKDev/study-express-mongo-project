@@ -1,5 +1,4 @@
 import {Request, Response} from 'express';
-import {booksRepository} from "../../repositories/booksRepository";
 import {booksService} from "../../application/booksService";
 
 export const getBookHandler = async (req: Request, res: Response) => {
