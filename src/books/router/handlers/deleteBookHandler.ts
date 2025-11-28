@@ -1,14 +1,14 @@
 import {Request, Response} from 'express';
-import {booksRepository} from "../../repositories/booksRepository";
+import {booksService} from "../../application/booksService";
 
 export const deleteBookHandler = async (req: Request, res: Response) => {
-    const foundBook = await booksRepository.findById(req.params.bookId);
+    const foundBook = await booksService.findById(req.params.id);
     if (!foundBook) {
         res.sendStatus(404);
         return;
     }
     try {
-        await booksRepository.deleteById(req.params.bookId);
+        await booksService.deleteById(req.params.id);
     } catch (err) {
         res.sendStatus(500);
     }
