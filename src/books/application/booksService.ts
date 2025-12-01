@@ -1,12 +1,15 @@
 import {Book} from "../types/types";
 import {booksRepository} from "../repositories/booksRepository";
 import {WithId} from "mongodb";
+import * as QueryString from "node:querystring";
 
 
 export const booksService = {
 
-    async findAll(): Promise<WithId<Book>[]> {
-        return await booksRepository.findAll();
+    async findAll(pageSize: number, pageNumber: number, sortBy: string, sortDirection: string, searchNameTerm: string): Promise<WithId<Book>[]> {
+        const skip = (pageNumber - 1) * pageSize;
+        const limit = pageSize;
+        return await booksRepository.findAll(skip, limit, sortBy, sortDirection, searchNameTerm);
     },
 
     async findById(id: string): Promise<WithId<Book> | null> {

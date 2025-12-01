@@ -6,10 +6,11 @@ import {deleteBookHandler} from "./handlers/deleteBookHandler";
 import {idValidation} from "../../core/middlewares/validation/idValidation";
 import {inputValidationResult} from "../../core/middlewares/validation/validationResult";
 import {bookInputValidation} from "../validation/bookInputValidation";
+import {paginationAndSortingValidation} from "../../core/middlewares/validation/paginationAndSortingValidation";
 
 export const booksRouter = express.Router({});
 
-booksRouter.get('/', getAllBooksHandler);
+booksRouter.get('/', paginationAndSortingValidation, inputValidationResult, getAllBooksHandler);
 
 booksRouter.get('/:id', idValidation, inputValidationResult, getBookHandler);
 

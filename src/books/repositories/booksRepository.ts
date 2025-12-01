@@ -4,8 +4,18 @@ import {booksCollection} from "../../db/mongoDb";
 
 export const booksRepository = {
 
-    async findAll(): Promise<WithId<Book>[]> {
-        return await booksCollection.find().toArray();
+    async findAll(skip: number, limit: number, sortBy: string, sortDirection: string, searchNameTerm: string): Promise<WithId<Book>[]> {
+        const sortDirectionNumber = sortDirection === 'desc' ? -1 : 1;
+        let filter = {};
+        if(searchNameTerm){
+            filter = { title: { $regex: searchNameTerm, $options: "i" } }
+        }
+        return await booksCollection
+            .find(filter)
+            .sort({ [sortBy]: sortDirectionNumber })
+            .skip(skip)
+            .limit(limit)
+            .toArray();
     },
 
     async findById(id: string): Promise<WithId<Book> | null> {
